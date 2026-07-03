@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookies Castle — Handmade Cookies, Baked in Guntur</title>
+<meta name="description" content="Cookies Castle — small-batch, handmade cookies baked fresh in Guntur, Andhra Pradesh. Order online, pay on delivery, confirmed over WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa:#2B1810;
+    --cocoa-soft:#3E2418;
+    --kraft:#EDE0C8;
+    --kraft-deep:#E2D0A4;
+    --cream:#FFF8E7;
+    --gold:#C88A34;
+    --gold-deep:#A66F24;
+    --cherry:#C4453D;
+    --cherry-deep:#A5352E;
+    --ink:#2B1810;
+    --ink-soft:#6B5844;
+    --line: rgba(43,24,16,0.15);
+    --radius: 16px;
+    --shadow: 0 14px 34px rgba(43,24,16,0.14);
+    --shadow-sm: 0 6px 16px rgba(43,24,16,0.10);
+    --font-d: 'Fraunces', serif;
+    --font-b: 'Work Sans', sans-serif;
+    --font-m: 'Space Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-b);
+    color:var(--ink);
+    background:var(--kraft);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  input,textarea{font-family:inherit;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-m);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--cherry-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{content:"";width:18px;height:1.5px;background:var(--cherry-deep);display:inline-block;}
+  h1,h2,h3{font-family:var(--font-d);font-weight:600;color:var(--cocoa);line-height:1.1;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);margin-top:10px;}
+  .section-head p{margin-top:14px;color:var(--ink-soft);font-size:16.5px;}
+  section{position:relative;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:100px;
+    font-family:var(--font-b);font-weight:600;font-size:15px;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--cherry);color:#fff;box-shadow:0 8px 20px rgba(196,69,61,.35);}
+  .btn-primary:hover{background:var(--cherry-deep);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--cream);border:1.5px solid rgba(255,248,231,.5);}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,248,231,.1);}
+  .btn-dark{background:var(--cocoa);color:var(--cream);}
+  .btn-dark:hover{background:var(--cocoa-soft);transform:translateY(-2px);}
+  .btn-gold{background:var(--gold);color:#fff;}
+  .btn-gold:hover{background:var(--gold-deep);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important;}
+
+  /* Scallop divider — bakery box lid edge */
+  .scallop{
+    position:absolute;left:0;right:0;bottom:-1px;height:26px;
+    background:var(--kraft);
+    -webkit-mask-image:radial-gradient(circle at 13px 0, transparent 13px, black 13.5px);
+    mask-image:radial-gradient(circle at 13px 0, transparent 13px, black 13.5px);
+    -webkit-mask-size:26px 26px; mask-size:26px 26px;
+    -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+    z-index:3;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:200;
+    background:rgba(237,224,200,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:700;font-size:21px;color:var(--cocoa);}
+  .logo svg{flex-shrink:0;}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:14.5px;font-weight:600;color:var(--ink-soft);transition:color .15s;position:relative;}
+  .nav-links a:hover{color:var(--cherry-deep);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .cart-btn{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--cream);
+    transition:transform .15s;
+  }
+  .cart-btn:hover{transform:scale(1.06);}
+  .cart-count{
+    position:absolute;top:-4px;right:-4px;background:var(--cherry);color:#fff;
+    font-family:var(--font-m);font-size:11px;min-width:19px;height:19px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;padding:0 2px;border:2px solid var(--kraft);
+  }
+  .hamburger{display:none;flex-direction:column;gap:5px;width:26px;}
+  .hamburger span{height:2px;background:var(--cocoa);border-radius:2px;}
+
+  /* ---------- HERO ---------- */
+  #hero{height:92vh;min-height:560px;position:relative;overflow:hidden;background:var(--cocoa);}
+  .slides{position:relative;width:100%;height:100%;}
+  .slide{
+    position:absolute;inset:0;opacity:0;transition:opacity 1s ease;
+    background-size:cover;background-position:center;
+  }
+  .slide.active{opacity:1;}
+  .slide::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(0deg, rgba(20,10,6,.82) 0%, rgba(20,10,6,.35) 45%, rgba(20,10,6,.5) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:5;height:100%;display:flex;flex-direction:column;
+    justify-content:flex-end;padding:0 28px 96px;max-width:1180px;margin:0 auto;color:var(--cream);
+  }
+  .hero-tag{font-family:var(--font-m);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--kraft-deep);margin-bottom:16px;}
+  .hero-content h1{
+    color:#fff;font-size:clamp(38px,6.4vw,74px);max-width:720px;font-weight:700;
+    text-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  .hero-content p{margin-top:18px;max-width:460px;font-size:17px;color:rgba(255,248,231,.88);}
+  .hero-actions{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap;}
+  .hero-nav{position:absolute;z-index:6;bottom:36px;right:28px;display:flex;gap:10px;align-items:center;}
+  .hero-dots{display:flex;gap:9px;}
+  .hero-dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,248,231,.4);transition:all .25s;}
+  .hero-dots button.active{background:var(--cream);width:26px;border-radius:6px;}
+  .hero-arrow{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,248,231,.4);
+    display:flex;align-items:center;justify-content:center;color:var(--cream);transition:all .2s;
+  }
+  .hero-arrow:hover{background:rgba(255,248,231,.15);border-color:var(--cream);}
+
+  /* ---------- ABOUT ---------- */
+  #about{background:var(--kraft);padding:120px 0 100px;}
+  .about-grid{display:grid;grid-template-columns:.85fr 1fr;gap:64px;align-items:center;}
+  .about-photo{position:relative;}
+  .about-photo img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/4.6;object-fit:cover;width:100%;}
+  .about-stamp{
+    position:absolute;bottom:-22px;left:-22px;width:118px;height:118px;border-radius:50%;
+    background:var(--cherry);color:#fff;display:flex;align-items:center;justify-content:center;
+    text-align:center;font-family:var(--font-m);font-size:12px;line-height:1.5;letter-spacing:.03em;
+    box-shadow:var(--shadow);transform:rotate(-9deg);border:2px dashed rgba(255,255,255,.55);
+  }
+  .about-copy h2{font-size:clamp(28px,4vw,40px);margin:12px 0 20px;}
+  .about-copy p{color:var(--ink-soft);font-size:16px;margin-bottom:16px;max-width:520px;}
+  .about-stats{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap;}
+  .about-stats div strong{display:block;font-family:var(--font-d);font-size:32px;color:var(--cocoa);}
+  .about-stats div span{font-size:13px;color:var(--ink-soft);}
+
+  /* ---------- PRODUCT CARDS ---------- */
+  #popular{background:var(--cream);padding:110px 0;}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;}
+  .card{
+    background:var(--kraft);border-radius:var(--radius);overflow:hidden;position:relative;
+    box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+  .card-img{position:relative;aspect-ratio:4/3;overflow:hidden;}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .card:hover .card-img img{transform:scale(1.06);}
+  .stamp{
+    position:absolute;top:14px;left:14px;width:64px;height:64px;border-radius:50%;
+    background:var(--cherry);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;
+    transform:rotate(-11deg);border:1.5px dashed rgba(255,255,255,.6);box-shadow:0 4px 10px rgba(0,0,0,.25);
+    text-align:center;line-height:1.3;z-index:2;
+  }
+  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .card-body h3{font-size:19px;}
+  .card-body p{color:var(--ink-soft);font-size:14px;flex:1;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+  .price{font-family:var(--font-m);font-weight:700;font-size:17px;color:var(--cocoa);}
+  .add-btn{
+    display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:100px;
+    background:var(--cocoa);color:var(--cream);font-size:13.5px;font-weight:600;
+    transition:background .15s, transform .15s;
+  }
+  .add-btn:hover{background:var(--cherry);transform:translateY(-1px);}
+  .add-btn.added{background:var(--gold);}
+
+  #all-cookies{background:var(--kraft);padding:110px 0;}
+
+  /* ---------- WHY US ---------- */
+  #why{background:var(--cocoa);color:var(--cream);padding:110px 0;position:relative;overflow:hidden;}
+  #why .section-head p{color:rgba(255,248,231,.72);}
+  #why .eyebrow{color:var(--kraft-deep);}
+  #why .eyebrow::before{background:var(--kraft-deep);}
+  #why h2{color:#fff;}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(255,248,231,.14);border-radius:var(--radius);overflow:hidden;}
+  .why-item{background:var(--cocoa);padding:36px 30px;}
+  .why-icon{width:46px;height:46px;color:var(--gold);margin-bottom:20px;}
+  .why-item h3{color:#fff;font-size:19px;margin-bottom:10px;}
+  .why-item p{color:rgba(255,248,231,.68);font-size:14.5px;}
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:var(--cream);padding:110px 0;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-list li{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line);}
+  .contact-list li:first-child{padding-top:0;}
+  .c-icon{width:22px;height:22px;color:var(--cherry);flex-shrink:0;margin-top:2px;}
+  .contact-list strong{display:block;font-size:15px;margin-bottom:3px;}
+  .contact-list span{color:var(--ink-soft);font-size:14.5px;}
+  .contact-card{
+    background:var(--cocoa);color:var(--cream);border-radius:var(--radius);padding:40px;
+    display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);
+  }
+  .contact-card h3{color:#fff;font-size:24px;margin-bottom:12px;}
+  .contact-card p{color:rgba(255,248,231,.75);font-size:14.5px;margin-bottom:26px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--cocoa-soft);color:rgba(255,248,231,.7);padding:56px 0 26px;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,248,231,.12);}
+  .footer-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:700;font-size:20px;color:#fff;margin-bottom:12px;}
+  .footer-col h4{color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;}
+  .footer-col ul li{margin-bottom:10px;font-size:14px;}
+  .footer-col ul li a:hover{color:#fff;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;flex-wrap:wrap;gap:12px;font-size:13px;}
+  .socials{display:flex;gap:12px;}
+  .socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,248,231,.2);display:flex;align-items:center;justify-content:center;transition:.15s;}
+  .socials a:hover{background:rgba(255,248,231,.1);}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(20,10,6,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .overlay.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--cream);
+    z-index:301;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+    display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    padding:24px 24px 18px;border-bottom:2px dashed var(--line);display:flex;justify-content:space-between;align-items:center;
+    position:relative;
+  }
+  .drawer-head::after{
+    content:"";position:absolute;left:0;right:0;bottom:-13px;height:26px;background:var(--kraft);
+    -webkit-mask-image:radial-gradient(circle at 13px 13px, black 12px, transparent 12.5px);
+    mask-image:radial-gradient(circle at 13px 13px, black 12px, transparent 12.5px);
+    -webkit-mask-size:26px 26px;mask-size:26px 26px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;
+    display:none;
+  }
+  .drawer-head h3{font-size:22px;}
+  .drawer-close{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--kraft);color:var(--cocoa);}
+  .drawer-close:hover{background:var(--cherry);color:#fff;}
+  .drawer-body{flex:1;overflow-y:auto;padding:20px 24px;}
+  .cart-empty{text-align:center;padding:60px 20px;color:var(--ink-soft);}
+  .cart-empty svg{width:56px;height:56px;color:var(--line);margin:0 auto 18px;}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .cart-item img{width:70px;height:70px;object-fit:cover;border-radius:10px;flex-shrink:0;}
+  .ci-info{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .ci-info h4{font-size:15px;font-weight:600;}
+  .ci-row{display:flex;align-items:center;justify-content:space-between;}
+  .qty-ctrl{display:flex;align-items:center;gap:10px;background:var(--kraft);border-radius:100px;padding:4px;}
+  .qty-ctrl button{width:26px;height:26px;border-radius:50%;background:var(--cream);font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--cocoa);}
+  .qty-ctrl span{font-family:var(--font-m);font-size:13.5px;min-width:16px;text-align:center;}
+  .ci-price{font-family:var(--font-m);font-weight:700;font-size:14px;}
+  .ci-remove{color:var(--cherry-deep);font-size:12.5px;text-decoration:underline;margin-top:2px;}
+  .drawer-foot{padding:20px 24px;border-top:1px solid var(--line);}
+  .sum-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14.5px;color:var(--ink-soft);}
+  .sum-row.total{font-size:19px;color:var(--cocoa);font-family:var(--font-m);font-weight:700;margin-top:10px;}
+  .drawer-foot .btn{width:100%;margin-top:14px;}
+
+  .form-group{margin-bottom:16px;}
+  .form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--ink-soft);}
+  .form-group input,.form-group textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    background:#fff;font-size:14.5px;color:var(--ink);transition:border .15s;
+  }
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--gold);outline:none;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-soft);margin-bottom:18px;}
+  .back-link:hover{color:var(--cherry-deep);}
+  .step{display:none;}
+  .step.active{display:block;}
+  .order-success{text-align:center;padding:36px 6px;}
+  .order-success svg{width:64px;height:64px;color:var(--gold);margin:0 auto 20px;}
+  .order-id-box{
+    font-family:var(--font-m);background:var(--kraft);border:1.5px dashed var(--ink-soft);border-radius:10px;
+    padding:14px;margin:18px 0;font-size:15px;letter-spacing:.02em;
+  }
+  .field-error{border-color:var(--cherry) !important;}
+  .error-msg{color:var(--cherry-deep);font-size:12.5px;margin-top:5px;display:none;}
+
+  /* Cart FAB is the header cart button; no floating fab needed */
+
+  @media(max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .about-photo{max-width:340px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;top:73px;left:0;right:0;background:var(--kraft);flex-direction:column;
+      padding:26px 28px;gap:22px;border-bottom:1px solid var(--line);
+      transform:translateY(-130%);transition:transform .3s ease;z-index:150;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .hamburger{display:flex;}
+  }
+  @media(max-width:520px){
+    .hero-content{padding-bottom:70px;}
+    .hero-actions .btn{padding:12px 20px;font-size:14px;}
+    .form-row{grid-template-columns:1fr;}
+    .about-stamp{width:92px;height:92px;font-size:10.5px;left:-14px;bottom:-14px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .slide{transition:none;}
+    *{animation-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" fill="#C88A34"/>
+        <circle cx="14" cy="15" r="2.4" fill="#2B1810"/>
+        <circle cx="24" cy="13" r="2" fill="#2B1810"/>
+        <circle cx="27" cy="22" r="2.3" fill="#2B1810"/>
+        <circle cx="16" cy="25" r="2" fill="#2B1810"/>
+        <circle cx="22" cy="27" r="1.8" fill="#2B1810"/>
+      </svg>
+      Cookies Castle
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#popular">Popular</a>
+      <a href="#all-cookies">All Cookies</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Open cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="slides" id="slides">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1571165841024-2ce92069301d?fm=jpg&q=70&w=1800&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1661416958404-8636ca761bcd?fm=jpg&q=70&w=1800&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1731958508732-7bb67907fbfb?fm=jpg&q=70&w=1800&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Small-batch bakery · Guntur, AP</span>
+    <h1 id="heroHeadline">Baked fresh. Boxed with love.</h1>
+    <p id="heroSub">Handmade cookies rolled, baked and packed in small batches — ordered in a tap, confirmed on WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#all-cookies" class="btn btn-primary">Order Cookies</a>
+      <a href="#about" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-nav">
+    <button class="hero-arrow" id="heroPrev" aria-label="Previous slide">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="hero-dots" id="heroDots"></div>
+    <button class="hero-arrow" id="heroNext" aria-label="Next slide">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+  <div class="scallop"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <img src="https://images.unsplash.com/photo-1634188023615-7e08901193b6?fm=jpg&q=75&w=900&auto=format&fit=crop" alt="Freshly baked cookies from Cookies Castle" loading="lazy">
+      <div class="about-stamp">EST. IN<br><strong style="font-size:15px;">GUNTUR</strong></div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">About Us</span>
+      <h2>A home kitchen that grew into Guntur's favourite cookie jar.</h2>
+      <p>Cookies Castle started with one oven, one recipe book, and a habit of giving away too many free samples. Every batch is still mixed, rolled and baked by hand in small quantities — no shortcuts, no preservatives, just butter, sugar, and good flour doing what they do best.</p>
+      <p>We bake to order through the week, so what reaches your door is always a day or two out of the oven, never off a shelf.</p>
+      <div class="about-stats">
+        <div><strong>100%</strong><span>Homemade recipes</span></div>
+        <div><strong>8+</strong><span>Signature flavours</span></div>
+        <div><strong>1000+</strong><span>Boxes delivered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POPULAR COOKIES ================= -->
+<section id="popular">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Fan Favourites</span>
+      <h2>Our most-ordered cookies</h2>
+      <p>The four boxes that get reordered the most — a good place to start if it's your first time at Cookies Castle.</p>
+    </div>
+    <div class="card-grid" id="popularGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ALL COOKIES ================= -->
+<section id="all-cookies">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Full Jar</span>
+      <h2>All cookies</h2>
+      <p>Every flavour we bake, all year round. Mix and match a box, or stick to your favourite — we won't judge.</p>
+    </div>
+    <div class="card-grid" id="allGrid"></div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Cookies Castle</span>
+      <h2>Baked properly, delivered honestly</h2>
+      <p>No frozen dough, no mass production — just a small team that takes cookies a little too seriously.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 5V3M9 3.5l.5 1.5M15 3.5l-.5 1.5"/></svg>
+        <h3>Baked fresh, daily</h3>
+        <p>We bake in small batches through the week — never in bulk, never sitting in cold storage.</p>
+      </div>
+      <div class="why-item">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v5a8 8 0 0 1-16 0V4z"/><path d="M4 4L2 6M20 4l2 2M9 21h6"/></svg>
+        <h3>Truly homemade</h3>
+        <p>Real butter, real vanilla, no artificial preservatives or shortcut mixes — ever.</p>
+      </div>
+      <div class="why-item">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+        <h3>Sealed &amp; hygienic packaging</h3>
+        <p>Every box is packed by hand and sealed fresh, so it arrives exactly as it left the oven.</p>
+      </div>
+      <div class="why-item">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 1 1-4-7.2L21 3l-1 4.3a8.4 8.4 0 0 1 1 4.2z"/></svg>
+        <h3>Order &amp; confirm on WhatsApp</h3>
+        <p>Build your box on the site, and we confirm quantities and delivery time on chat — no calls needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Get in Touch</span>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin:12px 0 26px;">Questions before you order?</h2>
+      <ul class="contact-list">
+        <li>
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div><strong>Call / WhatsApp</strong><span>+91 97043 41111</span></div>
+        </li>
+        <li>
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+          <div><strong>Email</strong><span>contact@cookiecastle.com</span></div>
+        </li>
+        <li>
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong>Bakery Location</strong><span>Guntur, Andhra Pradesh, India</span></div>
+        </li>
+        <li>
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><strong>Order Hours</strong><span>Mon – Sat, 10:00 AM – 8:00 PM</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="contact-card">
+      <h3>Fastest way to reach us</h3>
+      <p>Skip the form — message us directly on WhatsApp and we'll help you build your order right there.</p>
+      <a href="https://wa.me/919704341111?text=Hi%20Cookies%20Castle%2C%20I'd%20like%20to%20know%20more%20about%20your%20cookies." target="_blank" rel="noopener" class="btn btn-gold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.13.07-1.82-.11-.42-.11-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36h.55c.18 0 .42-.02.64.5.24.55.8 1.94.87 2.08.07.14.11.31.02.5-.09.19-.13.31-.27.47-.14.16-.28.36-.4.48-.14.14-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.42.11.58-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.55.73 1.81.87.27.13.44.2.51.31.07.11.07.65-.17 1.33z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div style="max-width:280px;">
+        <div class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" fill="#C88A34"/>
+            <circle cx="14" cy="15" r="2.4" fill="#2B1810"/><circle cx="24" cy="13" r="2" fill="#2B1810"/>
+            <circle cx="27" cy="22" r="2.3" fill="#2B1810"/><circle cx="16" cy="25" r="2" fill="#2B1810"/>
+            <circle cx="22" cy="27" r="1.8" fill="#2B1810"/>
+          </svg>
+          Cookies Castle
+        </div>
+        <p style="font-size:14px;">Small-batch, handmade cookies baked fresh in Guntur, Andhra Pradesh.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#popular">Popular Cookies</a></li>
+          <li><a href="#all-cookies">All Cookies</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>+91 97043 41111</li>
+          <li>contact@cookiecastle.com</li>
+          <li>Guntur, Andhra Pradesh</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="year"></span>
+      <span>Designed &amp; developed for Cookies Castle, Guntur.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+
+  <!-- Step 1: Cart items -->
+  <div class="step active" id="stepCart" style="display:flex;flex-direction:column;height:100%;">
+    <div class="drawer-head">
+      <h3>Your Box</h3>
+      <button class="drawer-close" id="closeCart1" aria-label="Close cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartItemsBody"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="sum-row"><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+      <div class="sum-row total"><span>Total</span><span id="totalVal">₹0</span></div>
+      <button class="btn btn-primary" id="checkoutBtn" disabled>Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Customer details -->
+  <div class="step" id="stepDetails" style="display:flex;flex-direction:column;height:100%;">
+    <div class="drawer-head">
+      <h3>Delivery Details</h3>
+      <button class="drawer-close" id="closeCart2" aria-label="Close cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <button class="back-link" id="backToCart">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        Back to box
+      </button>
+      <form id="orderForm" novalidate>
+        <div class="form-group">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" placeholder="Your name" required>
+          <div class="error-msg">Please enter your name.</div>
+        </div>
+        <div class="form-group">
+          <label for="custPhone">Phone Number *</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile number" required>
+          <div class="error-msg">Please enter a valid 10-digit phone number.</div>
+        </div>
+        <div class="form-group">
+          <label for="custAddress">Full Address *</label>
+          <textarea id="custAddress" rows="3" placeholder="House / Street / Landmark" required></textarea>
+          <div class="error-msg">Please enter your delivery address.</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="custCity">City *</label>
+            <input type="text" id="custCity" placeholder="Guntur" required>
+            <div class="error-msg">Required</div>
+          </div>
+          <div class="form-group">
+            <label for="custPin">Pincode *</label>
+            <input type="text" id="custPin" placeholder="522001" required>
+            <div class="error-msg">Required</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="custNotes">Notes (optional)</label>
+          <textarea id="custNotes" rows="2" placeholder="Preferred delivery time, gift note, etc."></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="drawer-foot">
+      <div class="sum-row total"><span>Total</span><span id="totalVal2">₹0</span></div>
+      <button class="btn btn-primary" id="placeOrderBtn">Place Order via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Confirmation -->
+  <div class="step" id="stepSuccess" style="display:flex;flex-direction:column;height:100%;">
+    <div class="drawer-head">
+      <h3>Order Placed</h3>
+      <button class="drawer-close" id="closeCart3" aria-label="Close cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="order-success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+        <h3 style="font-size:20px;">We've sent your order!</h3>
+        <p style="color:var(--ink-soft);font-size:14.5px;margin-top:8px;">A WhatsApp chat has opened with your order details. Please hit send there so our team can confirm it.</p>
+        <div class="order-id-box">Order ID: <strong id="orderIdDisplay"></strong></div>
+        <button class="btn btn-dark" id="newOrderBtn" style="width:100%;">Start a New Order</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+
+  document.getElementById('year').textContent = "© " + new Date().getFullYear() + " Cookies Castle. All rights reserved.";
+
+  /* ---------------- PRODUCT DATA ---------------- */
+  var PRODUCTS = [
+    { id:"choco-chip", name:"Choco Chip Cookies", price:200, popular:true,
+      desc:"Classic chocolate chunk cookies — crisp edges, gooey centre.",
+      img:"https://images.unsplash.com/photo-1571165841024-2ce92069301d?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"double-choc", name:"Double Chocolate Fudge", price:220, popular:true,
+      desc:"Rich cocoa dough loaded with dark chocolate chips.",
+      img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"red-velvet", name:"Red Velvet White Choc", price:240, popular:true,
+      desc:"Cocoa-kissed red velvet dough with white chocolate chips.",
+      img:"https://images.unsplash.com/photo-1634188023615-7e08901193b6?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"oatmeal-raisin", name:"Oatmeal Raisin", price:190, popular:true,
+      desc:"Chewy rolled oats, warm cinnamon, and plump raisins.",
+      img:"https://images.unsplash.com/photo-1661416958404-8636ca761bcd?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"peanut-butter", name:"Peanut Butter Crunch", price:210, popular:false,
+      desc:"Roasted peanut butter dough finished with sea salt.",
+      img:"https://images.unsplash.com/photo-1731958508732-7bb67907fbfb?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"white-choc-macadamia", name:"White Choc Macadamia", price:250, popular:false,
+      desc:"Buttery dough studded with macadamia and white chocolate.",
+      img:"https://images.unsplash.com/photo-1571165841024-2ce92069301d?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"butter-sugar", name:"Butter Sugar Cookies", price:180, popular:false,
+      desc:"Our classic Guntur-style butter cookies — simple and buttery.",
+      img:"https://images.unsplash.com/photo-1634188023615-7e08901193b6?fm=jpg&q=70&w=700&auto=format&fit=crop" },
+    { id:"snickerdoodle", name:"Snickerdoodle", price:190, popular:false,
+      desc:"Soft-baked and rolled in warm cinnamon sugar.",
+      img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?fm=jpg&q=70&w=700&auto=format&fit=crop" }
+  ];
+
+  var WHATSAPP_NUMBER = "919704341111";
+
+  function formatINR(n){ return "₹" + n.toLocaleString('en-IN'); }
+
+  function cardHTML(p){
+    return (
+      '<div class="card">' +
+        '<div class="card-img">' +
+          (p.popular ? '<div class="stamp">Popular<br>Pick</div>' : '') +
+          '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h3>'+p.name+'</h3>' +
+          '<p>'+p.desc+'</p>' +
+          '<div class="card-foot">' +
+            '<span class="price">'+formatINR(p.price)+'</span>' +
+            '<button class="add-btn" data-id="'+p.id+'">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>' +
+              '<span class="add-label">Add</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  var popularGrid = document.getElementById('popularGrid');
+  var allGrid = document.getElementById('allGrid');
+  popularGrid.innerHTML = PRODUCTS.filter(function(p){return p.popular;}).map(cardHTML).join('');
+  allGrid.innerHTML = PRODUCTS.map(cardHTML).join('');
+
+  /* ---------------- CART STATE ---------------- */
+  var cart = {};
+  try{
+    var saved = localStorage.getItem('cc_cart');
+    if(saved) cart = JSON.parse(saved) || {};
+  }catch(e){ cart = {}; }
+
+  function saveCart(){
+    try{ localStorage.setItem('cc_cart', JSON.stringify(cart)); }catch(e){}
+  }
+
+  function productById(id){
+    for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
+    return null;
+  }
+
+  function cartCount(){
+    var c = 0;
+    for(var k in cart){ c += cart[k]; }
+    return c;
+  }
+
+  function cartTotal(){
+    var t = 0;
+    for(var k in cart){
+      var p = productById(k);
+      if(p) t += p.price * cart[k];
+    }
+    return t;
+  }
+
+  function updateCartCount(){
+    document.getElementById('cartCount').textContent = cartCount();
+  }
+
+  function renderCart(){
+    var body = document.getElementById('cartItemsBody');
+    var ids = Object.keys(cart).filter(function(k){ return cart[k] > 0; });
+
+    if(ids.length === 0){
+      body.innerHTML = '<div class="cart-empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+        '<p>Your box is empty.<br>Add a few cookies to get started.</p></div>';
+      document.getElementById('checkoutBtn').disabled = true;
+    } else {
+      body.innerHTML = ids.map(function(id){
+        var p = productById(id);
+        var qty = cart[id];
+        return (
+          '<div class="cart-item" data-id="'+id+'">' +
+            '<img src="'+p.img+'" alt="'+p.name+'">' +
+            '<div class="ci-info">' +
+              '<h4>'+p.name+'</h4>' +
+              '<div class="ci-row">' +
+                '<div class="qty-ctrl">' +
+                  '<button class="qty-minus" aria-label="Decrease quantity">−</button>' +
+                  '<span>'+qty+'</span>' +
+                  '<button class="qty-plus" aria-label="Increase quantity">+</button>' +
+                '</div>' +
+                '<span class="ci-price">'+formatINR(p.price*qty)+'</span>' +
+              '</div>' +
+              '<a class="ci-remove" href="#">Remove</a>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      document.getElementById('checkoutBtn').disabled = false;
+    }
+
+    var total = cartTotal();
+    document.getElementById('subtotalVal').textContent = formatINR(total);
+    document.getElementById('totalVal').textContent = formatINR(total);
+    document.getElementById('totalVal2').textContent = formatINR(total);
+    updateCartCount();
+  }
+
+  function addToCart(id, btn){
+    cart[id] = (cart[id] || 0) + 1;
+    saveCart();
+    renderCart();
+    if(btn){
+      var label = btn.querySelector('.add-label');
+      btn.classList.add('added');
+      if(label) label.textContent = 'Added ✓';
+      setTimeout(function(){
+        btn.classList.remove('added');
+        if(label) label.textContent = 'Add';
+      }, 1100);
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var addBtn = e.target.closest('.add-btn');
+    if(addBtn){ addToCart(addBtn.getAttribute('data-id'), addBtn); return; }
+
+    var plus = e.target.closest('.qty-plus');
+    if(plus){
+      var id1 = plus.closest('.cart-item').getAttribute('data-id');
+      cart[id1] = (cart[id1] || 0) + 1;
+      saveCart(); renderCart(); return;
+    }
+    var minus = e.target.closest('.qty-minus');
+    if(minus){
+      var id2 = minus.closest('.cart-item').getAttribute('data-id');
+      cart[id2] = Math.max(0, (cart[id2] || 0) - 1);
+      if(cart[id2] === 0) delete cart[id2];
+      saveCart(); renderCart(); return;
+    }
+    var remove = e.target.closest('.ci-remove');
+    if(remove){
+      e.preventDefault();
+      var id3 = remove.closest('.cart-item').getAttribute('data-id');
+      delete cart[id3];
+      saveCart(); renderCart(); return;
+    }
+  });
+
+  /* ---------------- DRAWER NAV ---------------- */
+  var overlay = document.getElementById('overlay');
+  var drawer = document.getElementById('drawer');
+  var stepCart = document.getElementById('stepCart');
+  var stepDetails = document.getElementById('stepDetails');
+  var stepSuccess = document.getElementById('stepSuccess');
+
+  function showStep(step){
+    [stepCart, stepDetails, stepSuccess].forEach(function(s){ s.classList.remove('active'); s.style.display='none'; });
+    step.classList.add('active');
+    step.style.display = 'flex';
+  }
+
+  function openDrawer(){
+    renderCart();
+    showStep(stepCart);
+    overlay.classList.add('open');
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    overlay.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('cartOpenBtn').addEventListener('click', openDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  ['closeCart1','closeCart2','closeCart3'].forEach(function(id){
+    document.getElementById(id).addEventListener('click', closeDrawer);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeDrawer();
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', function(){
+    if(cartCount() === 0) return;
+    showStep(stepDetails);
+  });
+  document.getElementById('backToCart').addEventListener('click', function(){
+    showStep(stepCart);
+  });
+  document.getElementById('newOrderBtn').addEventListener('click', function(){
+    cart = {};
+    saveCart();
+    renderCart();
+    document.getElementById('orderForm').reset();
+    showStep(stepCart);
+  });
+
+  /* ---------------- ORDER SUBMISSION ---------------- */
+  function validateForm(){
+    var fields = [
+      { el: document.getElementById('custName'), test: function(v){ return v.trim().length > 1; } },
+      { el: document.getElementById('custPhone'), test: function(v){ return /^[6-9]\d{9}$/.test(v.trim().replace(/\D/g,'').slice(-10)); } },
+      { el: document.getElementById('custAddress'), test: function(v){ return v.trim().length > 5; } },
+      { el: document.getElementById('custCity'), test: function(v){ return v.trim().length > 1; } },
+      { el: document.getElementById('custPin'), test: function(v){ return /^\d{5,6}$/.test(v.trim()); } }
+    ];
+    var valid = true;
+    fields.forEach(function(f){
+      var ok = f.test(f.el.value);
+      var errEl = f.el.parentElement.querySelector('.error-msg');
+      if(!ok){
+        f.el.classList.add('field-error');
+        if(errEl) errEl.style.display = 'block';
+        valid = false;
+      } else {
+        f.el.classList.remove('field-error');
+        if(errEl) errEl.style.display = 'none';
+      }
+    });
+    return valid;
+  }
+
+  function generateOrderId(){
+    var d = new Date();
+    var pad = function(n){ return n < 10 ? '0'+n : ''+n; };
+    var datePart = '' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate());
+    var randPart = Math.random().toString(36).slice(2,6).toUpperCase();
+    return 'CC-' + datePart + '-' + randPart;
+  }
+
+  document.getElementById('placeOrderBtn').addEventListener('click', function(){
+    if(cartCount() === 0){ showStep(stepCart); return; }
+    if(!validateForm()) return;
+
+    var name = document.getElementById('custName').value.trim();
+    var phone = document.getElementById('custPhone').value.trim();
+    var address = document.getElementById('custAddress').value.trim();
+    var city = document.getElementById('custCity').value.trim();
+    var pin = document.getElementById('custPin').value.trim();
+    var notes = document.getElementById('custNotes').value.trim();
+
+    var orderId = generateOrderId();
+    var ids = Object.keys(cart).filter(function(k){ return cart[k] > 0; });
+
+    var lines = [];
+    lines.push('🍪 *New Order – Cookies Castle*');
+    lines.push('Order ID: ' + orderId);
+    lines.push('');
+    lines.push('*Items:*');
+    ids.forEach(function(id, i){
+      var p = productById(id);
+      var qty = cart[id];
+      lines.push((i+1) + '. ' + p.name + ' x' + qty + ' = ' + formatINR(p.price*qty));
+    });
+    lines.push('');
+    lines.push('*Total: ' + formatINR(cartTotal()) + '*');
+    lines.push('');
+    lines.push('*Customer Details:*');
+    lines.push('Name: ' + name);
+    lines.push('Phone: ' + phone);
+    lines.push('Address: ' + address);
+    lines.push('City: ' + city + ' - ' + pin);
+    if(notes) lines.push('Notes: ' + notes);
+    lines.push('');
+    lines.push('Please confirm my order. Thank you!');
+
+    var message = encodeURIComponent(lines.join('\n'));
+    var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
+
+    window.open(waUrl, '_blank', 'noopener');
+
+    document.getElementById('orderIdDisplay').textContent = orderId;
+    showStep(stepSuccess);
+
+    cart = {};
+    saveCart();
+  });
+
+  /* ---------------- HERO CAROUSEL ---------------- */
+  var slides = document.querySelectorAll('.slide');
+  var dotsWrap = document.getElementById('heroDots');
+  var current = 0;
+  var timer;
+
+  var slideContent = [
+    { tag:"Small-batch bakery · Guntur, AP", h:"Baked fresh. Boxed with love.", p:"Handmade cookies rolled, baked and packed in small batches — ordered in a tap, confirmed on WhatsApp." },
+    { tag:"This week's bestseller", h:"Choco chip, the way it should taste.", p:"Crisp golden edges, a soft chewy centre, and real chocolate in every bite." },
+    { tag:"Order for any occasion", h:"Gift boxes, tea-time treats, celebrations.", p:"Mix your own box of flavours — we'll pack it fresh and deliver it warm from the oven." }
+  ];
+
+  slides.forEach(function(s, i){
+    var dot = document.createElement('button');
+    if(i === 0) dot.classList.add('active');
+    dot.addEventListener('click', function(){ goToSlide(i); resetTimer(); });
+    dotsWrap.appendChild(dot);
+  });
+
+  function updateHeroText(i){
+    var c = slideContent[i];
+    document.querySelector('.hero-tag').textContent = c.tag;
+    document.getElementById('heroHeadline').textContent = c.h;
+    document.getElementById('heroSub').textContent = c.p;
+  }
+
+  function goToSlide(i){
+    slides[current].classList.remove('active');
+    dotsWrap.children[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsWrap.children[current].classList.add('active');
+    updateHeroText(current);
+  }
+
+  function resetTimer(){
+    clearInterval(timer);
+    timer = setInterval(function(){ goToSlide(current+1); }, 5500);
+  }
+
+  document.getElementById('heroPrev').addEventListener('click', function(){ goToSlide(current-1); resetTimer(); });
+  document.getElementById('heroNext').addEventListener('click', function(){ goToSlide(current+1); resetTimer(); });
+  document.getElementById('hero').addEventListener('mouseenter', function(){ clearInterval(timer); });
+  document.getElementById('hero').addEventListener('mouseleave', resetTimer);
+  resetTimer();
+
+  /* ---------------- MOBILE NAV ---------------- */
+  var hamburger = document.getElementById('hamburger');
+  var navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function(){
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+
+  /* ---------------- INIT ---------------- */
+  renderCart();
+})();
+</script>
+</body>
+</html>
